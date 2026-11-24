@@ -13,6 +13,7 @@ Route::get('/user', function (Request $request) {
 Route::get('/questions', [QuestionController::class, 'index']);
 
 Route::post('/games', [GameController::class, 'store']);
+Route::get('/games/{game}', [GameController::class, 'show']);
 Route::post('/games/{game}/answers', [GameController::class, 'answer']);
 Route::post('/games/{game}/guesses/{character}', [GameController::class, 'guess']);
 Route::post('/games/{game}/give-up', [GameController::class, 'giveUp']);

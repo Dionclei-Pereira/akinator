@@ -30,6 +30,16 @@ class GameApiTest extends TestCase
             ]);
     }
 
+    public function test_game_state_can_be_loaded(): void
+    {
+        $game = $this->postJson('/api/games')->json();
+
+        $this->getJson("/api/games/{$game['id']}")
+            ->assertOk()
+            ->assertJsonPath('id', $game['id'])
+            ->assertJsonPath('status', 'playing');
+    }
+
     public function test_game_can_be_finished_with_an_accepted_guess(): void
     {
         $game = $this->postJson('/api/games')->json();

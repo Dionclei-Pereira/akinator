@@ -19,6 +19,11 @@ class GameController extends Controller
         return response()->json($engine->state($game), 201);
     }
 
+    public function show(GameSession $game, GameEngine $engine): JsonResponse
+    {
+        return response()->json($engine->state($game));
+    }
+
     public function answer(Request $request, GameSession $game, GameEngine $engine): JsonResponse
     {
         $data = $request->validate([
