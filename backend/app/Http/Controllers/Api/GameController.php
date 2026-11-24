@@ -38,14 +38,14 @@ class GameController extends Controller
 
     public function guess(Request $request, GameSession $game, Character $character, GameEngine $engine): JsonResponse
     {
-        $data = $request->validate([
+        $request->validate([
             'accepted' => ['required', 'boolean'],
         ]);
 
         abort_unless($game->status === 'guessing', 409, 'Game is not waiting for a guess.');
         abort_unless($game->guessed_character_id === $character->id, 409, 'This is not the current guess.');
 
-        $engine->feedback($game, $character, (bool) $data['accepted']);
+        $engine->feedback($game, $character, $request->boolean('accepted'));
 
         return response()->json($engine->state($game->fresh()));
     }
