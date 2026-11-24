@@ -10,14 +10,15 @@ class Character extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        "name",
-        "serie",
-        "image",
-        "times_found",
+        'name',
+        'description',
+        'serie',
+        'image',
+        'times_found',
     ];
 
-
-    public function characterAnswers(): HasMany {
+    public function characterAnswers(): HasMany
+    {
         return $this->hasMany(CharacterAnswer::class);
     }
 }
