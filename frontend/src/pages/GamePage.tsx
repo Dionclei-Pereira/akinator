@@ -1,0 +1,13 @@
+import { Link } from '@tanstack/react-router'
+
+export function GamePage() {
+  return (
+    <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
+      <h1 className="text-2xl font-semibold text-white">Partida</h1>
+      <p className="mt-2 text-slate-400">O fluxo do jogo entra no próximo passo.</p>
+      <Link to="/" className="mt-6 inline-flex text-sm text-violet-300 transition hover:text-white">
+        Voltar
+      </Link>
+    </section>
+  )
+}
