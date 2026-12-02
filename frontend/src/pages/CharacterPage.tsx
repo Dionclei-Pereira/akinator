@@ -70,10 +70,7 @@ export function CharacterPage() {
   if (error || !detail) {
     return (
       <div className="flex flex-col gap-4">
-        <ErrorBanner
-          message={error ?? 'Personagem não encontrado.'}
-          onClose={() => setError(null)}
-        />
+        <ErrorBanner message={error ?? 'Personagem não encontrado.'} />
         <Link
           to="/characters"
           className="text-sm text-violet-300 transition hover:text-white"

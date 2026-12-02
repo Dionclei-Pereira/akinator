@@ -111,8 +111,9 @@ export function LearnPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight text-white">Ensinar personagem</h1>
         <p className="mt-2 text-slate-400">
-          Vou usar as {game.asked} {game.asked === 1 ? 'resposta' : 'respostas'} desta partida para
-          aprender quem era.
+          {game.asked > 0
+            ? `Vou usar as ${game.asked} ${game.asked === 1 ? 'resposta' : 'respostas'} desta partida para aprender quem era.`
+            : 'Esta partida ainda não tem respostas. O personagem será salvo sem respostas.'}
         </p>
       </div>
 
@@ -129,6 +130,7 @@ export function LearnPage() {
             onChange={(event) => setName(event.target.value)}
             placeholder="Ex.: Goku"
             required
+            maxLength={255}
             className={inputClass}
           />
         </label>
@@ -139,6 +141,7 @@ export function LearnPage() {
             value={serie}
             onChange={(event) => setSerie(event.target.value)}
             placeholder="Ex.: Dragon Ball"
+            maxLength={255}
             className={inputClass}
           />
         </label>
@@ -149,6 +152,7 @@ export function LearnPage() {
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Uma frase sobre o personagem"
+            maxLength={255}
             className={inputClass}
           />
         </label>
@@ -159,6 +163,7 @@ export function LearnPage() {
             value={image}
             onChange={(event) => setImage(event.target.value)}
             placeholder="https://..."
+            maxLength={2048}
             className={inputClass}
           />
         </label>

@@ -66,7 +66,7 @@ export function CharactersPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex w-full gap-2 sm:max-w-sm">
+        <form onSubmit={handleSubmit} className="flex w-full flex-wrap gap-2 sm:max-w-sm sm:flex-nowrap">
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
